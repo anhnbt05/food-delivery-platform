@@ -1,0 +1,22 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: food-delivery-redis
+    restart: always
+    ports:
+      - "${REDIS_PORT}:6379"
+    volumes:
+      - redis_data:/data
+      - ./redis.conf:/usr/local/etc/redis/redis.conf
+    command: redis-server /usr/local/etc/redis/redis.conf
+    env_file:
+      - .env
+    networks:
+      - food-delivery-network
+
+volumes:
+  redis_data:
+
+networks:
+  food-delivery-network:
+    external: true
