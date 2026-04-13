@@ -1,0 +1,67 @@
+_format_version: "3.0"
+_transform: true
+
+services:
+  # --- User / Identity Service (Java Spring Boot - port 8081) ---
+  - name: user-service
+    url: http://host.docker.internal:8081
+    routes:
+      - name: auth-route
+        paths:
+          - /api/v1/auth
+        strip_path: false
+
+      - name: users-route
+        paths:
+          - /api/v1/users
+        strip_path: false
+
+  # --- Restaurant Service (Java Spring Boot - port 8082) ---
+  - name: restaurant-service
+    url: http://host.docker.internal:8082
+    routes:
+      - name: restaurants-route
+        paths:
+          - /api/v1/restaurants
+        strip_path: false
+
+  # --- Order Service (Java Spring Boot - port 8083) ---
+  - name: order-service
+    url: http://host.docker.internal:8083
+    routes:
+      - name: orders-route
+        paths:
+          - /api/v1/orders
+        strip_path: false
+
+  # --- Payment Service (Java Spring Boot - port 8084) ---
+  - name: payment-service
+    url: http://host.docker.internal:8084
+    routes:
+      - name: payments-route
+        paths:
+          - /api/v1/payments
+        strip_path: false
+
+  # --- Dispatch Service (Go - port 8085) ---
+  - name: dispatch-service
+    url: http://host.docker.internal:8085
+    routes:
+      - name: delivery-route
+        paths:
+          - /api/v1/delivery
+        strip_path: false
+
+  # --- Notification Service (Node.js - port 3001) ---
+  - name: notification-service
+    url: http://host.docker.internal:3001
+    routes:
+      - name: notification-ws-route
+        paths:
+          - /ws/tracking
+        strip_path: false
+
+      - name: notification-sse-route
+        paths:
+          - /sse/orders
+        strip_path: false

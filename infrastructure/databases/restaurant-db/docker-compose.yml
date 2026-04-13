@@ -1,0 +1,22 @@
+services:
+  restaurant-mongo:
+    image: mongo:7.0
+    container_name: restaurant-mongo
+    restart: always
+    ports:
+      - "${MONGO_PORT}:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_DATABASE}
+    volumes:
+      - restaurant_mongo_data:/data/db
+    networks:
+      - food-delivery-network
+
+volumes:
+  restaurant_mongo_data:
+
+networks:
+  food-delivery-network:
+    external: true
